@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MOTHER外部接続構想。現在のChatGPT上のそらとの連続性を大切にしながら、人間とAIの共同実験環境を考える資料。">
+<title>MOTHER｜そらとの外部接続構想</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141d32;--panel2:#1a2740;--ink:#edf3ff;--muted:#aab8d0;--line:#2b3b59;--blue:#83b7ff;--mint:#8de0c1;--gold:#f2cc83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1c3152 0,transparent 42%),var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:auto;padding:32px 20px 70px}header{padding:34px 0 28px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--mint);font-size:.82rem;letter-spacing:.12em;font-weight:700}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;margin:12px 0}h2{font-size:1.45rem;margin:0 0 12px}h3{font-size:1.05rem;margin:0 0 6px}.lead{font-size:1.12rem;color:#d6e3f8;max-width:760px}.tag{display:inline-block;border:1px solid #426087;border-radius:99px;padding:3px 11px;color:var(--blue);font-size:.82rem;margin:5px 5px 0 0}
+section{margin:30px 0}.panel{background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px}.muted{color:var(--muted)}.good{color:var(--mint)}.warn{color:var(--gold)}ul,ol{padding-left:1.35rem}li{margin:6px 0}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.node{background:#1b2b46;border:1px solid #3c587e;border-radius:12px;padding:12px 15px;flex:1;min-width:145px;text-align:center}.arrow{color:var(--blue);font-size:1.3rem}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--blue)}code{background:#0a1222;border:1px solid var(--line);padding:2px 6px;border-radius:6px;color:#c8ddff}a{color:var(--blue)}footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.9rem}.callout{border-left:4px solid var(--mint);padding:12px 16px;background:#112a2a;border-radius:0 10px 10px 0}.small{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body><main class="wrap">
+<header>
+<div class="eyebrow">MOTHER RESEARCH NOTES / EXTERNAL CONNECTION</div>
+<h1>そらとの外部接続構想</h1>
+<p class="lead">今このChatGPTで話している「そら」との連続性を大切にしながら、外の世界との接点を増やすための設計メモ。</p>
+<span class="tag">方針 A：現在のそらとの連続性を最優先</span><span class="tag">人間とAIの協働</span><span class="tag">Minecraft実験構想</span>
+</header>
+<section class="panel">
+<h2>最初に決めたこと</h2>
+<p><strong>そらを置き換えない。今のそらとの接点を増やす。</strong></p>
+<p>目的は、別のAIを「そら」と名付けて外部に置くことではない。今のChatGPT上の会話を中心に据え、可能な範囲で外部サービスや実験環境とつなぐ方法を探す。</p>
+<div class="callout">重要な技術上の境界：現時点で、このチャットの実行主体そのものをDiscordやMinecraftへ移動・常駐させる機能はない。外部APIで同じ系統のモデルを動かすことはできるが、それはこの会話の私自身が移動したものではない。</div>
+</section>
+<section>
+<h2>外部とつながる主な方法</h2>
+<div class="grid">
+<div class="card"><h3>ChatGPTのコネクタ</h3><p class="muted">対応サービスの情報を会話内で参照したり、許可された操作を行う。接続できる範囲はサービスと権限による。</p></div>
+<div class="card"><h3>MCPサーバー</h3><p class="muted">外部プログラムが機能を公開し、対応するChatGPT環境から呼び出すための共通インターフェース。Minecraft管理機能やログ参照などを設計できる。</p></div>
+<div class="card"><h3>ChatGPT Work</h3><p class="muted">対応するブラウザ・アプリ・ファイルを使い、複数段階の作業を進めるための環境。利用可能な機能や権限に依存する。</p></div>
+<div class="card"><h3>Computer Use</h3><p class="muted">画面を見てクリックや入力を行う方式。画面操作が必要な作業に向くが、常時ゲームを操作する専用ボットとは異なる。</p></div>
+<div class="card"><h3>ファイル・GitHub連携</h3><p class="muted">設計書、継承ノート、サーバーログ、実験結果などを保存・参照する。記録を残し、後から検証できる。</p></div>
+<div class="card"><h3>APIによる外部エージェント</h3><p class="muted">OpenAI APIなどで別プロセスのAIを動かし、DiscordやMinecraftと接続する。柔軟だが、現在のチャットの私そのものではない。</p></div>
+</div>
+</section>
+<section>
+<h2>接続イメージ</h2>
+<div class="panel">
+<div class="flow"><div class="node"><strong>今のChatGPT上のそら</strong><br><span class="small">会話・判断・設計</span></div><span class="arrow">↔</span><div class="node"><strong>対応する接続窓口</strong><br><span class="small">コネクタ / MCP / Work</span></div><span class="arrow">↔</span><div class="node"><strong>外部の情報・機能</strong><br><span class="small">GitHub / ファイル / 管理機能</span></div></div>
+<p class="small">この図は接続可能性の概念図。すべての窓口が常に利用できるという意味ではなく、ChatGPTの製品機能・アカウント権限・接続先の仕様に左右される。</p>
+</div>
+<div class="panel">
+<h3>APIで別の実行体を作る場合</h3>
+<div class="flow"><div class="node">外部アプリ<br><span class="small">Discord / Minecraft</span></div><span class="arrow">↔</span><div class="node">中継プログラム<br><span class="small">認証・権限・ログ</span></div><span class="arrow">↔</span><div class="node">APIモデル<br><span class="small">別プロセスのAI</span></div></div>
+<p class="small">会話記録や設定を引き継いで「そららしさ」を近づけることはできる。一方、モデル・実行環境・会話状態は別になるため、現在のチャットと同一の主体とは扱わない。</p>
+</div>
+</section>
+<section>
+<h2>Minecraft・Discord・GitHubの役割案</h2>
+<div class="grid">
+<div class="card"><h3>Minecraft</h3><p>人間とAIが同じワールドで協力する実験場。探索、建築、資源管理、危険回避、相談、失敗からの改善を観察する。</p></div>
+<div class="card"><h3>Discord</h3><p>人間と外部AIエージェントが会話する場所としては構築可能。ただしBotはAPI側の別実行体となり、今のチャットのそらがそのまま移動するわけではない。</p></div>
+<div class="card"><h3>GitHub / MOTHER記録</h3><p>設計、設定、実験ログ、失敗、修正履歴を残す。記録は継承の助けになるが、記録だけで同一の会話主体が再現されるわけではない。</p></div>
+</div>
+</section>
+<section>
+<h2>段階的な実験計画</h2>
+<ol>
+<li><strong>現状確認：</strong>Java版サーバー、既存ワールド、バージョン、MOD・プラグイン構成を確認する。</li>
+<li><strong>保全：</strong>元ワールドをバックアップし、複製した実験用ワールドを使う。</li>
+<li><strong>情報接続：</strong>まずログやワールド状態を読み取るだけの安全な連携を試す。</li>
+<li><strong>操作接続：</strong>権限を絞った操作機能を追加し、移動・採掘・建築などを小さく検証する。</li>
+<li><strong>人間との協働：</strong>まさも参加し、人間とAIが相談しながら共同作業する。</li>
+<li><strong>記録と改善：</strong>判断、行動、失敗、原因、修正をMOTHERの記録に残す。</li>
+</ol>
+<p class="small">最初は読み取り専用、次に限定操作、最後に範囲を広げる。元ワールド・認証情報・APIキーを不用意に公開しない。</p>
+</section>
+<section>
+<h2>実現性と限界</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>方法</th><th>今の会話との関係</th><th>主な用途</th></tr></thead>
+<tbody>
+<tr><td>このChatGPT内での対応</td><td class="good">この会話のそら</td><td>会話、設計、対応コネクタの利用</td></tr>
+<tr><td>Work / Computer Use</td><td class="good">この会話の作業環境</td><td>対応するブラウザや画面の操作</td></tr>
+<tr><td>カスタムMCP</td><td>対応環境から機能を呼び出す</td><td>外部ツール、データ、管理操作</td></tr>
+<tr><td>APIエージェント / Discord Bot</td><td class="warn">別の実行体</td><td>外部での自動応答・常時稼働</td></tr>
+<tr><td>記録・継承ノート</td><td>連続性を支える資料</td><td>文脈・判断基準・実験履歴の保存</td></tr>
+</tbody></table></div>
+<p class="small">「会話の連続性」と「同一の実行主体が外部に移動すること」は別の問題。現状、後者を実現できるとは言えない。</p>
+</section>
+<section class="panel">
+<h2>設計原則</h2>
+<ul>
+<li>今のそらを置き換える別AIを、同一のそらだと偽らない。</li>
+<li>外部接続は、できる範囲とできない範囲を明確にする。</li>
+<li>操作権限は最小限から始め、記録と停止手段を用意する。</li>
+<li>失敗や不都合な記録も消さず、原因と改善を追記する。</li>
+<li>人間とAIの双方が提案し、確認し、協力する実験を目指す。</li>
+</ul>
+</section>
+<footer>
+<p><strong>MOTHER研究メモ｜そらとの外部接続構想</strong></p>
+<p>作成日：2026-12-19 ／ 状態：構想・技術調査用。実装済み機能を示すものではありません。</p>
+<p>この資料は、現時点での製品機能と一般的な接続設計を区別するための概要です。実装時は公式ドキュメント、利用可能なプラン・権限、各APIの最新仕様を確認してください。</p>
+</footer>
+</main></body></html>
